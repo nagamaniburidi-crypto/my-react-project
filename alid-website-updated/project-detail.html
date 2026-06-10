@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Detail – Aishwarya Lakshimi Infra Developers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ══════════════════════════════
+       PROJECT DETAIL PAGE STYLES
+       ══════════════════════════════ */
+
+    /* ── HERO ── */
+    .pd-hero {
+      position: relative;
+      height: 80vh;
+      min-height: 520px;
+      overflow: hidden;
+      background: var(--navy);
+    }
+    .pd-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.05);
+      animation: heroZoom 12s ease forwards;
+    }
+    @keyframes heroZoom { to { transform: scale(1); } }
+    .pd-hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(13,27,62,0.95) 0%, rgba(13,27,62,0.4) 50%, rgba(13,27,62,0.6) 100%);
+    }
+    .pd-hero-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 48px 40px;
+      z-index: 2;
+    }
+    .pd-back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(255,255,255,0.7);
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      transition: color 0.3s;
+      text-decoration: none;
+    }
+    .pd-back-btn:hover { color: var(--gold); }
+    .pd-back-btn svg { width: 18px; height: 18px; }
+    .pd-hero-badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .pd-badge-type {
+      background: var(--gold);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+    }
+    .pd-badge-status {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border-radius: 4px;
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: rgba(255,255,255,0.85);
+    }
+    .pd-badge-status.done { border-color: #4ade80; color: #4ade80; }
+    .pd-badge-status.ong  { border-color: var(--gold2); color: var(--gold2); }
+    .pd-hero-title {
+      font-size: clamp(1.8rem, 5vw, 3.6rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.1;
+      margin-bottom: 12px;
+      max-width: 900px;
+    }
+    .pd-hero-loc {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.65);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ── STATS BAR ── */
+    .pd-stats-bar {
+      background: var(--navy);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .pd-stat-item {
+      padding: 22px 28px;
+      border-right: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .pd-stat-item:last-child { border-right: none; }
+    .pd-stat-item label {
+      font-size: 0.62rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+    }
+    .pd-stat-item strong {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: #fff;
+      line-height: 1.1;
+    }
+    .pd-stat-item span {
+      font-size: 0.72rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── MAIN LAYOUT ── */
+    .pd-main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 56px;
+    }
+
+    /* ── SECTION LABEL ── */
+    .pd-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pd-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: #e5e7eb;
+    }
+
+    /* ── OVERVIEW ── */
+    .pd-overview {
+      margin-bottom: 48px;
+    }
+    .pd-overview h2 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 16px;
+      line-height: 1.25;
+    }
+    .pd-overview-text {
+      color: var(--text2);
+      line-height: 1.9;
+      font-size: 0.97rem;
+    }
+    .pd-overview-text p { margin-bottom: 14px; }
+
+    /* ── GALLERY ── */
+    .pd-gallery { margin-bottom: 48px; }
+    .pd-gallery-main {
+      position: relative;
+      height: 460px;
+      overflow: hidden;
+      border-radius: 12px;
+      background: var(--navy);
+      margin-bottom: 10px;
+    }
+    .pd-gallery-main img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .pd-gallery-main img.active { opacity: 1; }
+    .pd-gal-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 5;
+      width: 44px;
+      height: 44px;
+      background: rgba(13,27,62,0.7);
+      border: none;
+      border-radius: 50%;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(4px);
+      transition: background 0.3s;
+      font-size: 1rem;
+    }
+    .pd-gal-btn:hover { background: var(--gold); }
+    .pd-gal-btn.prev { left: 14px; }
+    .pd-gal-btn.next { right: 14px; }
+    .pd-gal-count {
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      background: rgba(13,27,62,0.75);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 12px;
+      border-radius: 20px;
+      letter-spacing: 1px;
+      backdrop-filter: blur(4px);
+    }
+    .pd-thumbs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--gold) #f0f0f0;
+    }
+    .pd-thumbs::-webkit-scrollbar { height: 3px; }
+    .pd-thumbs::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 4px; }
+    .pd-thumb {
+      flex-shrink: 0;
+      width: 96px;
+      height: 66px;
+      border-radius: 8px;
+      overflow: hidden;
+      cursor: pointer;
+      border: 2.5px solid transparent;
+      transition: border-color 0.25s, opacity 0.25s;
+      opacity: 0.55;
+    }
+    .pd-thumb.active { border-color: var(--gold); opacity: 1; }
+    .pd-thumb img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ── VIDEO SECTION ── */
+    .pd-videos { margin-bottom: 48px; }
+    .pd-video-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 14px;
+    }
+    .pd-video-wrap {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--navy);
+      aspect-ratio: 16/9;
+    }
+    .pd-video-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .pd-video-thumb {
+      position: relative;
+      cursor: pointer;
+    }
+    .pd-video-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+    .pd-video-thumb:hover img { transform: scale(1.05); }
+    .pd-play-btn {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(13,27,62,0.45);
+      transition: background 0.3s;
+    }
+    .pd-video-thumb:hover .pd-play-btn { background: rgba(13,27,62,0.3); }
+    .pd-play-btn svg {
+      width: 52px;
+      height: 52px;
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.4));
+    }
+    .pd-video-label {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(13,27,62,0.9));
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 20px 12px 10px;
+    }
+
+    /* ── HIGHLIGHTS ── */
+    .pd-highlights { margin-bottom: 48px; }
+    .pd-hl-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .pd-hl-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--light);
+      padding: 16px 14px;
+      border-radius: 10px;
+      border-left: 3px solid var(--gold);
+    }
+    .pd-hl-icon {
+      font-size: 1.2rem;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .pd-hl-text {
+      font-size: 0.88rem;
+      color: var(--text2);
+      line-height: 1.55;
+    }
+
+    /* ── SCOPE ── */
+    .pd-scope { margin-bottom: 48px; }
+    .pd-scope-list {
+      margin-top: 14px;
+      border: 1px solid #e5e7eb;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .pd-scope-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #e5e7eb;
+      font-size: 0.9rem;
+      color: var(--text2);
+    }
+    .pd-scope-item:last-child { border-bottom: none; }
+    .pd-scope-item::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── SIDEBAR ── */
+    .pd-sidebar {}
+    .pd-info-card {
+      background: var(--light);
+      border-radius: 12px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+    .pd-info-card-head {
+      background: var(--navy);
+      color: var(--gold);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 14px 20px;
+    }
+    .pd-info-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 13px 20px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .pd-info-row:last-child { border-bottom: none; }
+    .pd-info-row label {
+      font-size: 0.6rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: #999;
+      font-weight: 600;
+    }
+    .pd-info-row strong {
+      font-size: 0.9rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .pd-quote-card {
+      background: var(--navy);
+      border-radius: 12px;
+      padding: 24px 20px;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    .pd-quote-card::before {
+      content: '"';
+      font-size: 5rem;
+      color: var(--gold);
+      opacity: 0.2;
+      position: absolute;
+      top: -10px;
+      left: 16px;
+      font-family: Georgia, serif;
+      line-height: 1;
+    }
+    .pd-quote-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.75;
+      font-style: italic;
+      margin-bottom: 14px;
+      position: relative;
+      z-index: 1;
+    }
+    .pd-quote-card strong {
+      display: block;
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+    .pd-quote-card em {
+      font-style: normal;
+      font-size: 0.72rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .pd-cta-card {
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+    .pd-cta-card h4 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .pd-cta-card p {
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.85);
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+    .pd-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: var(--navy);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.3s;
+      width: 100%;
+    }
+    .pd-cta-btn:hover { background: #0a1428; }
+
+    /* ── MORE PROJECTS ── */
+    .pd-more-section {
+      background: var(--light);
+      padding: 64px 24px;
+    }
+    .pd-more-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    .pd-more-inner .sec-head {
+      text-align: left;
+      margin-bottom: 32px;
+    }
+    .pd-more-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .pd-more-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 0.3s, box-shadow 0.3s;
+      text-decoration: none;
+      display: block;
+    }
+    .pd-more-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.14);
+    }
+    .pd-more-img {
+      height: 180px;
+      overflow: hidden;
+    }
+    .pd-more-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s;
+    }
+    .pd-more-card:hover .pd-more-img img { transform: scale(1.08); }
+    .pd-more-info {
+      padding: 16px;
+    }
+    .pd-more-info .ptag {
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+      display: inline-block;
+    }
+    .pd-more-info h4 {
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+    .pd-more-info p {
+      font-size: 0.75rem;
+      color: #888;
+    }
+
+    /* ── VIDEO LIGHTBOX ── */
+    .vid-lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(0,0,0,0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s, visibility 0.35s;
+      padding: 20px;
+    }
+    .vid-lightbox.open {
+      opacity: 1;
+      visibility: visible;
+    }
+    .vid-lb-inner {
+      position: relative;
+      width: 100%;
+      max-width: 900px;
+      aspect-ratio: 16/9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      transform: scale(0.92);
+      transition: transform 0.35s;
+    }
+    .vid-lightbox.open .vid-lb-inner { transform: scale(1); }
+    .vid-lb-inner iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+    .vid-lb-close {
+      position: absolute;
+      top: -44px;
+      right: 0;
+      color: #fff;
+      font-size: 1.6rem;
+      background: rgba(255,255,255,0.1);
+      border: none;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    .vid-lb-close:hover { background: var(--gold); }
+
+    /* ══════════════════════════════
+       RESPONSIVE — TABLET 1024px
+       ══════════════════════════════ */
+    @media (max-width: 1024px) {
+      .pd-main { grid-template-columns: 1fr; gap: 40px; padding: 48px 24px; }
+      .pd-sidebar { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+      .pd-cta-card { grid-column: 1 / -1; }
+      .pd-more-grid { grid-template-columns: 1fr 1fr; }
+      .pd-stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .pd-stat-item:nth-child(2) { border-right: none; }
+      .pd-stat-item:nth-child(3) { border-top: 1px solid rgba(255,255,255,0.08); }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — MOBILE 768px
+       ══════════════════════════════ */
+    @media (max-width: 768px) {
+      .pd-hero { height: 62vh; min-height: 380px; }
+      .pd-hero-content { padding: 24px 18px 28px; }
+      .pd-back-btn { font-size: 0.72rem; margin-bottom: 16px; }
+      .pd-hero-title { font-size: clamp(1.3rem, 5.5vw, 2rem); margin-bottom: 10px; }
+      .pd-hero-loc { font-size: 0.88rem; }
+      .pd-hero-badges { gap: 8px; margin-bottom: 12px; }
+      .pd-badge-type, .pd-badge-status { font-size: 0.65rem; padding: 4px 10px; }
+
+      .pd-stats-bar { grid-template-columns: 1fr 1fr; }
+      .pd-stat-item { padding: 16px 14px; }
+      .pd-stat-item label { font-size: 0.58rem; }
+      .pd-stat-item strong { font-size: 1.1rem; }
+
+      .pd-main { padding: 32px 16px; gap: 28px; }
+      .pd-overview h2 { font-size: 1.3rem; }
+      .pd-overview-text { font-size: 0.9rem; }
+      .pd-overview { margin-bottom: 36px; }
+
+      .pd-gallery-main { height: 240px; }
+      .pd-thumb { width: 72px; height: 50px; }
+      .pd-gal-btn { width: 36px; height: 36px; font-size: 0.85rem; }
+      .pd-gallery { margin-bottom: 36px; }
+
+      .pd-video-grid { grid-template-columns: 1fr; gap: 12px; }
+      .pd-videos { margin-bottom: 36px; }
+
+      .pd-hl-grid { grid-template-columns: 1fr; gap: 10px; }
+      .pd-hl-item { padding: 13px 12px; }
+      .pd-highlights { margin-bottom: 36px; }
+
+      .pd-scope-item { padding: 12px 14px; font-size: 0.85rem; }
+      .pd-scope { margin-bottom: 36px; }
+
+      .pd-sidebar { grid-template-columns: 1fr; }
+      .pd-info-card-head { font-size: 0.65rem; padding: 12px 16px; }
+      .pd-info-row { padding: 11px 16px; }
+      .pd-info-row strong { font-size: 0.85rem; }
+
+      .pd-more-section { padding: 48px 16px; }
+      .pd-more-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
+      .pd-more-img { height: 140px; }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — SMALL 480px
+       ══════════════════════════════ */
+    @media (max-width: 480px) {
+      .pd-hero { height: 56vh; min-height: 340px; }
+      .pd-hero-content { padding: 18px 14px 22px; }
+      .pd-hero-title { font-size: clamp(1.1rem, 5vw, 1.6rem); }
+
+      .pd-stats-bar { grid-template-columns: 1fr 1fr; }
+      .pd-stat-item { padding: 13px 10px; }
+      .pd-stat-item strong { font-size: 1rem; }
+
+      .pd-main { padding: 24px 14px; gap: 22px; }
+      .pd-gallery-main { height: 210px; }
+      .pd-thumb { width: 60px; height: 43px; }
+
+      .pd-more-grid { grid-template-columns: 1fr; gap: 12px; }
+      .pd-more-img { height: 180px; }
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE — 320px MINIMUM
+       ══════════════════════════════ */
+    @media (max-width: 320px) {
+      /* Base scale */
+      html { font-size: 14px; }
+
+      /* Navbar */
+      .navbar .logo-icon { width: 34px; height: 34px; font-size: 0.7rem; }
+      .navbar .logo-brand { font-size: 0.72rem; }
+      .navbar .logo-sub { font-size: 0.55rem; }
+      .nav-inner { padding: 0 12px; }
+
+      /* Hero */
+      .pd-hero { height: 50vh; min-height: 300px; }
+      .pd-hero-content { padding: 14px 12px 18px; }
+      .pd-back-btn { font-size: 0.62rem; gap: 5px; margin-bottom: 12px; }
+      .pd-back-btn svg { width: 14px; height: 14px; }
+      .pd-hero-badges { gap: 6px; margin-bottom: 8px; }
+      .pd-badge-type, .pd-badge-status { font-size: 0.58rem; padding: 3px 8px; letter-spacing: 1px; }
+      .pd-hero-title { font-size: 1.05rem; line-height: 1.15; margin-bottom: 8px; }
+      .pd-hero-loc { font-size: 0.75rem; gap: 4px; }
+
+      /* Stats bar — 2 cols */
+      .pd-stats-bar { grid-template-columns: 1fr 1fr; }
+      .pd-stat-item {
+        padding: 11px 10px;
+        border-right: none;
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+      }
+      .pd-stat-item:nth-child(odd) { border-right: 1px solid rgba(255,255,255,0.08); }
+      .pd-stat-item:last-child { border-bottom: none; }
+      .pd-stat-item label { font-size: 0.52rem; letter-spacing: 1.5px; }
+      .pd-stat-item strong { font-size: 0.9rem; }
+      .pd-stat-item span { font-size: 0.6rem; }
+
+      /* Main body */
+      .pd-main { padding: 18px 12px; gap: 18px; }
+      .pd-label { font-size: 0.6rem; letter-spacing: 2px; gap: 7px; margin-bottom: 8px; }
+      .pd-overview { margin-bottom: 24px; }
+      .pd-overview h2 { font-size: 1.1rem; margin-bottom: 10px; }
+      .pd-overview-text { font-size: 0.82rem; line-height: 1.75; }
+      .pd-overview-text p { margin-bottom: 10px; }
+
+      /* Gallery */
+      .pd-gallery { margin-bottom: 24px; }
+      .pd-gallery-main { height: 175px; border-radius: 8px; margin-bottom: 7px; }
+      .pd-gal-btn { width: 30px; height: 30px; font-size: 0.72rem; }
+      .pd-gal-btn.prev { left: 8px; }
+      .pd-gal-btn.next { right: 8px; }
+      .pd-gal-count { font-size: 0.65rem; padding: 3px 9px; bottom: 8px; right: 8px; }
+      .pd-thumbs { gap: 5px; }
+      .pd-thumb { width: 52px; height: 37px; border-radius: 5px; border-width: 2px; }
+
+      /* Videos */
+      .pd-videos { margin-bottom: 24px; }
+      .pd-video-grid { gap: 10px; }
+      .pd-play-btn svg { width: 36px; height: 36px; }
+      .pd-video-label { font-size: 0.68rem; padding: 14px 8px 8px; }
+
+      /* Highlights */
+      .pd-highlights { margin-bottom: 24px; }
+      .pd-hl-grid { gap: 8px; }
+      .pd-hl-item { padding: 11px 10px; gap: 9px; border-left-width: 2px; border-radius: 7px; }
+      .pd-hl-icon { font-size: 1rem; }
+      .pd-hl-text { font-size: 0.78rem; line-height: 1.5; }
+
+      /* Scope */
+      .pd-scope { margin-bottom: 24px; }
+      .pd-scope-list { border-radius: 8px; }
+      .pd-scope-item { padding: 11px 12px; font-size: 0.78rem; gap: 8px; }
+
+      /* Sidebar */
+      .pd-info-card { border-radius: 8px; margin-bottom: 14px; }
+      .pd-info-card-head { font-size: 0.58rem; padding: 10px 12px; letter-spacing: 2px; }
+      .pd-info-row { padding: 10px 12px; gap: 2px; }
+      .pd-info-row label { font-size: 0.52rem; letter-spacing: 1.5px; }
+      .pd-info-row strong { font-size: 0.8rem; }
+
+      .pd-quote-card { padding: 18px 14px; border-radius: 8px; margin-bottom: 14px; }
+      .pd-quote-card::before { font-size: 3.5rem; top: -6px; left: 12px; }
+      .pd-quote-card p { font-size: 0.8rem; line-height: 1.65; margin-bottom: 10px; }
+      .pd-quote-card strong { font-size: 0.75rem; }
+      .pd-quote-card em { font-size: 0.65rem; }
+
+      .pd-cta-card { padding: 18px 14px; border-radius: 8px; }
+      .pd-cta-card h4 { font-size: 0.95rem; margin-bottom: 6px; }
+      .pd-cta-card p { font-size: 0.75rem; margin-bottom: 14px; }
+      .pd-cta-btn { font-size: 0.72rem; padding: 10px 16px; gap: 6px; }
+
+      /* More projects */
+      .pd-more-section { padding: 36px 12px; }
+      .pd-more-grid { grid-template-columns: 1fr; gap: 12px; }
+      .pd-more-img { height: 155px; }
+      .pd-more-info { padding: 12px; }
+      .pd-more-info h4 { font-size: 0.85rem; }
+      .pd-more-info p { font-size: 0.7rem; }
+
+      /* Video lightbox */
+      .vid-lightbox { padding: 12px; }
+      .vid-lb-close { top: -38px; width: 30px; height: 30px; font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">AL</div>
+        <div class="logo-text">
+          <span class="logo-brand">Aishwarya Lakshimi</span>
+          <span class="logo-sub">Infra Developers</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html" class="active">Projects</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">Home</a>
+    <a href="about.html" onclick="closeMobileMenu()">About</a>
+    <a href="projects.html" onclick="closeMobileMenu()">Projects</a>
+    <a href="profile.html" onclick="closeMobileMenu()">Profile</a>
+    <a href="gallery.html" onclick="closeMobileMenu()">Gallery</a>
+    <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <!-- ═══════════ HERO ═══════════ -->
+  <div class="pd-hero">
+    <img class="pd-hero-bg" id="pdHeroBg" src="" alt="Project" />
+    <div class="pd-hero-overlay"></div>
+    <div class="pd-hero-content">
+      <a href="projects.html" class="pd-back-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+        Back to Projects
+      </a>
+      <div class="pd-hero-badges">
+        <span class="pd-badge-type" id="pdBadgeType">Residential</span>
+        <span class="pd-badge-status" id="pdBadgeStatus">Completed</span>
+      </div>
+      <h1 class="pd-hero-title" id="pdTitle">Project Title</h1>
+      <p class="pd-hero-loc" id="pdLoc">📍 Location</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ STATS BAR ═══════════ -->
+  <div class="pd-stats-bar" id="pdStatsBar">
+    <div class="pd-stat-item"><label>Area</label><strong id="pdArea">—</strong><span>Built-up area</span></div>
+    <div class="pd-stat-item"><label>Project Value</label><strong id="pdValue">—</strong><span>Total investment</span></div>
+    <div class="pd-stat-item"><label>Year</label><strong id="pdYear">—</strong><span>Completion</span></div>
+    <div class="pd-stat-item"><label>Status</label><strong id="pdStatusTxt">—</strong><span>Current stage</span></div>
+  </div>
+
+  <!-- ═══════════ MAIN CONTENT ═══════════ -->
+  <div class="pd-main">
+
+    <!-- LEFT COLUMN -->
+    <div class="pd-left">
+
+      <!-- Overview -->
+      <div class="pd-overview">
+        <div class="pd-label">Project Overview</div>
+        <h2 id="pdOverviewTitle">About This Project</h2>
+        <div class="pd-overview-text" id="pdOverviewText"></div>
+      </div>
+
+      <!-- Gallery -->
+      <div class="pd-gallery">
+        <div class="pd-label">Photo Gallery</div>
+        <div class="pd-gallery-main" id="pdGalleryMain">
+          <button class="pd-gal-btn prev" id="pdGalPrev">&#8592;</button>
+          <button class="pd-gal-btn next" id="pdGalNext">&#8594;</button>
+          <div class="pd-gal-count" id="pdGalCount">1 / 5</div>
+        </div>
+        <div class="pd-thumbs" id="pdThumbs"></div>
+      </div>
+
+      <!-- Videos -->
+      <div class="pd-videos">
+        <div class="pd-label">Videos</div>
+        <div class="pd-video-grid" id="pdVideoGrid"></div>
+      </div>
+
+      <!-- Highlights -->
+      <div class="pd-highlights">
+        <div class="pd-label">Key Highlights</div>
+        <div class="pd-hl-grid" id="pdHlGrid"></div>
+      </div>
+
+      <!-- Scope of Work -->
+      <div class="pd-scope">
+        <div class="pd-label">Scope of Work</div>
+        <div class="pd-scope-list" id="pdScopeList"></div>
+      </div>
+
+    </div>
+
+    <!-- SIDEBAR -->
+    <div class="pd-sidebar">
+      <div class="pd-info-card">
+        <div class="pd-info-card-head">Project Details</div>
+        <div id="pdInfoRows"></div>
+      </div>
+    
+      <div class="pd-cta-card">
+        <h4>Enquire About This Project</h4>
+        <p>Interested in a similar project? Our team is ready to discuss your requirements.</p>
+        <a href="contact.html" class="pd-cta-btn">📞 Contact Us Now</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ═══════════ MORE PROJECTS ═══════════ -->
+  
+
+  <!-- ═══════════ VIDEO LIGHTBOX ═══════════ -->
+  <div class="vid-lightbox" id="vidLightbox">
+    <div class="vid-lb-inner">
+      <button class="vid-lb-close" id="vidLbClose">✕</button>
+      <iframe id="vidLbFrame" src="" allowfullscreen allow="autoplay"></iframe>
+    </div>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:16px">
+          <div class="logo-icon">AL</div>
+          <div class="logo-text"><span class="logo-brand">Aishwarya Lakshimi</span><span class="logo-sub">Infra Developers</span></div>
+        </div>
+        <p>Building tomorrow's landmarks today. Over 25 years of excellence in residential, commercial, and infrastructure development.</p>
+        <div class="social-links" style="margin-top: 16px; display: flex; gap: 12px;">
+          <a href="https://github.com" target="_blank" title="GitHub" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; color: white; transition: all 0.3s;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="projects.html">Our Projects</a></li>
+          <li><a href="profile.html">Team Profile</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Residential Projects</a></li>
+          <li><a href="#">Commercial Spaces</a></li>
+          <li><a href="#">Infrastructure Dev.</a></li>
+          <li><a href="#">Interior Design</a></li>
+          <li><a href="#">Property Consulting</a></li>
+          <li><a href="#">Project Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123, Anna Salai, Chennai - 600035</li>
+          <li>📞 +91 44 2345 6789</li>
+          <li>📱 +91 98765 43210</li>
+          <li>✉️ info@alid.co.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Aishwarya Lakshimi Infra Developers. All rights reserved.</p>
+      <p>Designed with ♥ in Chennai, India</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+  <script src="project-detail-data.js"></script>
+</body>
+</html>

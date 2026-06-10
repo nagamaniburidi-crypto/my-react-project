@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gallery – Aishwarya Lakshimi Infra Developers</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ═══════════ NAVBAR ═══════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="logo">
+        <div class="logo-icon">AL</div>
+        <div class="logo-text">
+          <span class="logo-brand">Aishwarya Lakshimi</span>
+          <span class="logo-sub">Infra Developers</span>
+        </div>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="profile.html">Profile</a></li>
+        <li><a href="gallery.html" class="active">Gallery</a></li>
+        <li><a href="contact.html" class="nav-cta">Contact</a></li>
+      </ul>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="index.html" onclick="closeMobileMenu()">Home</a>
+    <a href="about.html" onclick="closeMobileMenu()">About</a>
+    <a href="projects.html" onclick="closeMobileMenu()">Projects</a>
+    <a href="profile.html" onclick="closeMobileMenu()">Profile</a>
+    <a href="gallery.html" onclick="closeMobileMenu()">Gallery</a>
+    <a href="contact.html" onclick="closeMobileMenu()">Contact</a>
+  </div>
+
+  <div id="page-gallery" class="page active">
+
+    <div class="page-hero">
+      <div class="page-hero-ov"></div>
+      <img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=1600&q=80" class="page-hero-bg" alt="" />
+      <div class="container page-hero-body">
+        <div class="badge">Visual Portfolio</div>
+        <h1>Our <span class="gold">Gallery</span></h1>
+        <p>A visual journey through our most iconic projects and spaces.</p>
+        <div class="breadcrumb"><a href="index.html">Home</a> › Gallery</div>
+      </div>
+    </div>
+
+    <section class="section">
+      <div class="container">
+
+        <div class="filter-tabs anim">
+          <button class="ftab active" onclick="filterGallery(this,'all')">All</button>
+          <button class="ftab" onclick="filterGallery(this,'Residential')">Residential</button>
+          <button class="ftab" onclick="filterGallery(this,'Commercial')">Commercial</button>
+          <button class="ftab" onclick="filterGallery(this,'Infrastructure')">Infrastructure</button>
+          <button class="ftab" onclick="filterGallery(this,'Interior')">Interior</button>
+          <button class="ftab" onclick="filterGallery(this,'Amenities')">Amenities</button>
+        </div>
+
+        <div class="gal-grid" id="galGrid">
+          <div class="gal-item anim" data-cat="Residential" onclick="openLightbox(0)"><img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=700&q=80" alt="" /><div class="gal-ov"><span>Residential</span><p>Lakshimi Heights — Exterior View</p></div></div>
+          <div class="gal-item anim" data-cat="Commercial" onclick="openLightbox(1)"><img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=80" alt="" /><div class="gal-ov"><span>Commercial</span><p>Aishwarya Business Park</p></div></div>
+          <div class="gal-item anim" data-cat="Commercial" onclick="openLightbox(2)"><img src="https://images.unsplash.com/photo-1496307653780-42ee777d4833?w=700&q=80" alt="" /><div class="gal-ov"><span>Commercial</span><p>Kaveri Boulevard — Sunset View</p></div></div>
+          <div class="gal-item anim" data-cat="Infrastructure" onclick="openLightbox(3)"><img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?w=700&q=80" alt="" /><div class="gal-ov"><span>Infrastructure</span><p>Anna Salai Bridge Construction</p></div></div>
+          <div class="gal-item anim" data-cat="Residential" onclick="openLightbox(4)"><img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=700&q=80" alt="" /><div class="gal-ov"><span>Residential</span><p>Sri Venkateshwara Towers</p></div></div>
+          <div class="gal-item anim" data-cat="Residential" onclick="openLightbox(5)"><img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=700&q=80" alt="" /><div class="gal-ov"><span>Residential</span><p>Emerald Eco Homes — Hill View</p></div></div>
+          <div class="gal-item anim" data-cat="Commercial" onclick="openLightbox(6)"><img src="https://images.unsplash.com/photo-1464938050520-ef2270bb8ce8?w=700&q=80" alt="" /><div class="gal-ov"><span>Commercial</span><p>Lakshimi Medical City</p></div></div>
+          <div class="gal-item anim" data-cat="Commercial" onclick="openLightbox(7)"><img src="https://images.unsplash.com/photo-1524230572899-a752b3835840?w=700&q=80" alt="" /><div class="gal-ov"><span>Commercial</span><p>Thenmozhi Retail Hub</p></div></div>
+          <div class="gal-item anim" data-cat="Interior" onclick="openLightbox(8)"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?w=700&q=80" alt="" /><div class="gal-ov"><span>Interior</span><p>Luxury Apartment — Living Room</p></div></div>
+          <div class="gal-item anim" data-cat="Interior" onclick="openLightbox(9)"><img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?w=700&q=80" alt="" /><div class="gal-ov"><span>Interior</span><p>Modern Villa — Master Bedroom</p></div></div>
+          <div class="gal-item anim" data-cat="Residential" onclick="openLightbox(10)"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700&q=80" alt="" /><div class="gal-ov"><span>Residential</span><p>Premium Residence — Balcony View</p></div></div>
+          <div class="gal-item anim" data-cat="Commercial" onclick="openLightbox(11)"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=80" alt="" /><div class="gal-ov"><span>Commercial</span><p>Modern Architecture — Facade</p></div></div>
+          <div class="gal-item anim" data-cat="Interior" onclick="openLightbox(12)"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=700&q=80" alt="" /><div class="gal-ov"><span>Interior</span><p>Luxury Kitchen Design</p></div></div>
+          <div class="gal-item anim" data-cat="Amenities" onclick="openLightbox(13)"><img src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=700&q=80" alt="" /><div class="gal-ov"><span>Amenities</span><p>Club House — Recreation Area</p></div></div>
+          <div class="gal-item anim" data-cat="Amenities" onclick="openLightbox(14)"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="" /><div class="gal-ov"><span>Amenities</span><p>Fitness Center</p></div></div>
+          <div class="gal-item anim" data-cat="Infrastructure" onclick="openLightbox(15)"><img src="https://images.unsplash.com/photo-1592595896551-12b371d546d5?w=700&q=80" alt="" /><div class="gal-ov"><span>Infrastructure</span><p>Namma Metro — Tunnel Construction</p></div></div>
+          <div class="gal-item anim" data-cat="Infrastructure" onclick="openLightbox(16)"><img src="https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=700&q=80" alt="" /><div class="gal-ov"><span>Infrastructure</span><p>Bridge Construction — Civil Work</p></div></div>
+          <div class="gal-item anim" data-cat="Residential" onclick="openLightbox(17)"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700&q=80" alt="" /><div class="gal-ov"><span>Residential</span><p>Modern Bedroom — Premium Suite</p></div></div>
+          <div class="gal-item anim" data-cat="Amenities" onclick="openLightbox(18)"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?w=700&q=80" alt="" /><div class="gal-ov"><span>Amenities</span><p>Rooftop Pool — Lakshimi Heights</p></div></div>
+          <div class="gal-item anim" data-cat="Interior" onclick="openLightbox(19)"><img src="https://images.unsplash.com/photo-1600607687644-c7f5c8e1b1e0?w=700&q=80" alt="" /><div class="gal-ov"><span>Interior</span><p>Smart Home — Living Space</p></div></div>
+        </div>
+
+        <div class="sec-head mt60 anim">
+          <div class="sec-tag">Construction Journey</div>
+          <h2>Behind The <span class="gold">Scenes</span></h2>
+        </div>
+        <div class="grid3 mt40">
+          <img src="https://images.unsplash.com/photo-1486325212027-8081e485255e?w=600&q=80" class="grid-img anim" alt="" />
+          <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600&q=80" class="grid-img anim" alt="" />
+          <img src="https://images.unsplash.com/photo-1496307653780-42ee777d4833?w=600&q=80" class="grid-img anim" alt="" />
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=600&q=80" class="grid-img anim" alt="" />
+          <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=600&q=80" class="grid-img anim" alt="" />
+          <img src="https://images.unsplash.com/photo-1449157291145-7efd050a4d0e?w=600&q=80" class="grid-img anim" alt="" />
+        </div>
+
+      </div>
+    </section>
+
+    <section class="media-sec">
+      <div class="media-wrap">
+        <div class="media-head">
+          <span class="media-tag">Our Work</span>
+          <h2>Project <span>Video Showcase</span></h2>
+        </div>
+        <div class="media-grid">
+          <div class="media-card">
+            <video class="media-video" poster="https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+            <div class="media-overlay"><button class="media-play">▶</button></div>
+          </div>
+          <div class="media-card">
+            <video class="media-video" poster="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=800">
+              <source src="https://www.w3schools.com/html/movie.mp4" type="video/mp4">
+            </video>
+            <div class="media-overlay"><button class="media-play">▶</button></div>
+          </div>
+          <div class="media-card">
+            <video class="media-video" poster="https://images.unsplash.com/photo-1529429617124-aee711c9b5f8?w=800">
+              <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+            </video>
+            <div class="media-overlay"><button class="media-play">▶</button></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div><!-- /page-gallery -->
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lb-prev" onclick="event.stopPropagation();lbPrev()">‹</button>
+    <div class="lb-wrap" onclick="event.stopPropagation()">
+      <img id="lb-img" src="" alt="" />
+      <div class="lb-cap"><span id="lb-cat"></span><p id="lb-txt"></p><small id="lb-num"></small></div>
+    </div>
+    <button class="lb-next" onclick="event.stopPropagation();lbNext()">›</button>
+    <button class="lb-x" onclick="closeLightbox()">✕</button>
+  </div>
+
+  <!-- ═══════════ FOOTER ═══════════ -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <div class="logo" style="margin-bottom:16px">
+          <div class="logo-icon">AL</div>
+          <div class="logo-text"><span class="logo-brand">Aishwarya Lakshimi</span><span class="logo-sub">Infra Developers</span></div>
+        </div>
+        <p>Building tomorrow's landmarks today. Over 25 years of excellence in residential, commercial, and infrastructure development.</p>
+        <div class="social-links" style="margin-top: 16px; display: flex; gap: 12px;">
+          <a href="https://github.com" target="_blank" title="GitHub" style="display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255,255,255,0.1); border-radius: 8px; color: white; transition: all 0.3s;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.001 12.001 0 0024 12c0-6.63-5.37-12-12-12z"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="projects.html">Our Projects</a></li>
+          <li><a href="profile.html">Team Profile</a></li>
+          <li><a href="gallery.html">Gallery</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Residential Projects</a></li>
+          <li><a href="#">Commercial Spaces</a></li>
+          <li><a href="#">Infrastructure Dev.</a></li>
+          <li><a href="#">Interior Design</a></li>
+          <li><a href="#">Property Consulting</a></li>
+          <li><a href="#">Project Management</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li>📍 123, Anna Salai, Chennai - 600035</li>
+          <li>📞 +91 44 2345 6789</li>
+          <li>📱 +91 98765 43210</li>
+          <li>✉️ info@alid.co.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2024 Aishwarya Lakshimi Infra Developers. All rights reserved.</p>
+      <p>Designed with ♥ in Chennai, India</p>
+    </div>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
